@@ -1,29 +1,30 @@
 ---
 title: "Collaboration"
-description: "Share a model and get suggestions back: host-authoritative presence and asynchronous fork-and-suggest review (not live co-editing)."
+description: "Share a model and get suggestions back: host-authoritative link sharing and asynchronous fork-and-suggest review (not live co-editing)."
 ---
 
 # Collaboration
 
 Cadre lets you share a model and get suggestions back — without handing over your
-file. Collaboration is built around presence and asynchronous review, not a
-shared live document.
+file. Collaboration is asynchronous: one person owns the model, and everyone else
+proposes changes the owner accepts or discards.
 
 ## What it is (and is not)
 
-Collaboration in Cadre is **host-authoritative presence plus asynchronous
-suggestions**. One person owns the model; others see it, fork a copy, and send
-suggestions that the owner accepts or discards.
+Collaboration in Cadre is **host-authoritative link sharing plus asynchronous
+suggestions**. One person owns the model; others open it, fork a copy, and send
+suggestions back.
 
 It is **not** live, simultaneous, two-people-editing-one-model co-editing. Two
-people do not type into the same model at once. The pattern is "share a link, get
-suggestions back," and the owner always stays in control of what lands.
+people do not type into the same model at once, and there is no shared live
+session: nothing streams between people as they work. The pattern is "share a
+link, get suggestions back," and the owner always stays in control of what lands.
 
 ## Share a link
 
-A saved model gets a stable share link. Open it and, if the owner is online, you
-see their presence — cursors and avatars — updating live as they work; if they
-are offline, you see the latest saved snapshot. One link, either way.
+A saved model gets a stable share link. Open it and you see the owner's latest
+saved version — the real model in a browser, with no install and no account. One
+link, for anyone you send it to.
 
 ## Fork, suggest, accept
 
@@ -37,17 +38,23 @@ For a parametric part, a suggestion is a typed parameter change that applies as 
 single, reversible history entry — the same path an
 **[AI suggestion](ai-review.md)** takes.
 
-## Comments and checkpoints
+The owner sees a waiting suggestion the next time they open the project. There is
+no notification today, so agree out of band when a review matters.
 
-- **Pinned comments** — double-click any surface to attach a comment anchored to
-  that point in 3D. Comments sync to everyone viewing.
+## Working notes
+
+Both of these are private to your own browser session and are not shared with
+anyone:
+
+- **Pinned notes** — double-click any surface to attach a note anchored to that
+  point in 3D. Notes last for the session and are not saved with the project.
 - **Named checkpoints** — save a snapshot during a working session to compare
   against and return to, with a thumbnail. Snapshots last for the browser
   session, and restoring one replaces the current scene.
 
 ## Why this shape
 
-Presence tells you who is looking; the suggestion inbox keeps every change
-reviewable and reversible; host-authority means your model is never edited out
-from under you. Human review and AI review share one pipeline, so feedback from a
-person and feedback from the reviewer are handled with the same care.
+The suggestion inbox keeps every change reviewable and reversible, and
+host-authority means your model is never edited out from under you. Human review
+and AI review share one pipeline, so feedback from a person and feedback from the
+reviewer are handled with the same care.

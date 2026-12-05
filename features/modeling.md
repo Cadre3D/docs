@@ -26,8 +26,8 @@ the shape updates.
 - **Extrude** a profile — one side or mid-plane, to a distance, through all, or
   up to a chosen face or vertex.
 - **Revolve** a profile from 0 to 360 degrees.
-- **Fillet & chamfer** — a constant-radius round that follows tangent edges
-  automatically, or a straight bevel, from the same edge selection.
+- **Fillet & chamfer** — a constant-radius round on the edges you pick, or a
+  straight bevel, from the same edge selection.
 
 ## Boolean operations
 
@@ -35,6 +35,13 @@ Union, subtract, and intersect combine solids into a sound, watertight
 body. In the rare case a combination would produce a non-watertight or
 non-manifold result, it is refused with an explanation rather than baked into a
 broken body — so what you keep building on stays sound.
+
+A boolean stays parametric. Its source shapes remain in the feature tree as
+editable children of the result: select one and it ghosts in the viewport with a
+move handle, and on a cylinder, sphere or cone a radius handle. Widen the bore and
+the plate reshapes with it in one undoable step, with a fillet on the result riding
+along. Features built downstream are marked as surviving the edit, needing a
+parameter adjustment, or broken and needing re-selection.
 
 ## Feature tree
 

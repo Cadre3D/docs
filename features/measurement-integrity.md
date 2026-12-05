@@ -17,7 +17,10 @@ feature.
   surface. Build a 10 mm cube and read 1000 mm³ and 600 mm².
 - **Bounding dimensions** — the model's extent along each axis.
 - **Watertightness** — whether the solid is closed and manifold, reported live in
-  the Property panel as a watertight / open-edge readout.
+  the Property panel, with the count of open and non-manifold edges when it is not.
+- **Wall thickness** — a toggleable heatmap that tints the sampled walls thinner
+  than a threshold you set, so you can see the thin regions a review would flag
+  before you run one.
 - **Overhang** — a toggleable heatmap that tints each surface by its build-angle
   severity for FDM, so you can see where a print will need support.
 - **Point-to-point distance** — an interactive measure tool in the viewport.
@@ -38,15 +41,15 @@ The measurement is the anti-guessing floor under every claim Cadre makes.
 Because watertightness is measured, Cadre can refuse to produce a broken solid: a
 boolean operation that would yield a non-watertight or non-manifold result is
 rejected with an explanation rather than baked in. An imported mesh that is not
-watertight is flagged by its open-edge count on import, so you know before you
-build on it.
+watertight is flagged on import by its count of open and non-manifold edges, so
+you know before you build on it.
 
 ## Honest precision
 
 Volume, surface area, and watertightness are computed from the model's triangles —
 exact for a flat-faced solid, and accurate to the tessellation for a curved one; a
-STEP export additionally carries the true curved surface. Interactive
-manufacturability metrics such as wall thickness and overhang angle are sampled
-from the surface: measured from the model, not guessed on screen, at sampling
-resolution rather than analytically perfect. Cadre states the number and the
-threshold so you can always check it yourself.
+STEP export additionally carries the true curved surface. Wall thickness is
+sampled from the surface: measured from the model, not guessed on screen, at
+sampling resolution rather than analytically perfect. Overhang angle is measured
+on every triangle, so it is accurate to the tessellation. Cadre states the number
+and the threshold so you can always check it yourself.

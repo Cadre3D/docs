@@ -27,11 +27,12 @@ screen.
   overhang, enclosed void, watertightness) grounded in the kernel's own measured
   number, with parameter fixes shown as `old → new`; sharp corners and small
   features are the reviewer's inferred judgment call.
-- **[Collaboration](features/collaboration.md)** — presence, link sharing, and
-  asynchronous fork-and-suggest review.
+- **[Collaboration](features/collaboration.md)** — link sharing and asynchronous
+  fork-and-suggest review, host-authoritative.
 - **[Export & interop](features/export-interop.md)** — STL, OBJ, 3MF, and
-  glTF/GLB meshes out, plus STEP with true analytic surfaces (a cylinder exports
-  as a cylinder, not a faceted shell); a shareable review link; a structured
+  glTF/GLB meshes out, plus STEP with true analytic surfaces for the shapes you
+  built in Cadre (a cylinder you modelled exports as a cylinder, not a faceted
+  shell; an imported mesh stays a mesh); a shareable review link; a structured
   JSON review for tools.
 - **[Measurement integrity](features/measurement-integrity.md)** — volume,
   surface area, and watertightness computed from the geometry as trust

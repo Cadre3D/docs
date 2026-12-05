@@ -13,7 +13,7 @@
 - [Modeling](https://docs.cadre3d.com/features/modeling.html): sketch, primitives, feature tree, booleans, variables
 - [AI review](https://docs.cadre3d.com/features/ai-review.html): manufacturability flags grounded in measured geometry
 - [Review inbox](https://docs.cadre3d.com/features/review-inbox.html): one queue for AI and human suggestions
-- [Collaboration](https://docs.cadre3d.com/features/collaboration.html): presence and asynchronous fork-and-suggest review
+- [Collaboration](https://docs.cadre3d.com/features/collaboration.html): link sharing and asynchronous fork-and-suggest review
 - [Export and interop](https://docs.cadre3d.com/features/export-interop.html): formats, scripting surface, review JSON
 - [Measurement integrity](https://docs.cadre3d.com/features/measurement-integrity.html): volume, area, and watertightness computed from geometry
 

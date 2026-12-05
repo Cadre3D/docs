@@ -1,27 +1,28 @@
 ---
 title: "Export and interop"
-description: "Export to STL, OBJ, STEP, 3MF, and glTF/GLB from the exact model, plus a scripting surface and review JSON for automation."
+description: "Export to STL, OBJ, STEP, 3MF, and glTF/GLB from the same model the kernel measured, plus a scripting surface and review JSON for automation."
 ---
 
 # Export & interop
 
 Cadre exports to standard formats so your geometry is never locked inside the
-tool. Every export is generated from the exact model the kernel holds.
+tool. Every export is generated from the same model the kernel measured.
 
 ## Geometry formats
 
 | Format | What it faithfully preserves |
 |---|---|
-| **STL** (binary / ASCII) | The model's triangle mesh. The universal 3D-print format. |
+| **STL** (binary) | The model's triangle mesh, written Z-up for slicers. The universal 3D-print format. Reading an STL accepts binary or ASCII and reads it Z-up, so a print file stands the way it prints. |
 | **OBJ** | The triangle mesh with per-object structure. |
-| **3MF** | The triangle mesh in the modern print container format. |
+| **3MF** | The triangle mesh in the modern print container format, written Z-up for slicers. |
 | **glTF / GLB** | The triangle mesh for viewing and real-time rendering. |
 | **STEP** | Analytic surfaces (planes, cylinders, cones, spheres, tori) for the shapes that support them, plus a mesh fallback where they do not. |
 
 STL, OBJ, 3MF, and glTF/GLB are triangle meshes: a curved surface is
-approximated by facets. STEP is different — for supported solids it carries the
-true curved surface, so a cylinder exports as a cylinder, not a ring of flat
-faces.
+approximated by facets. STEP is different — for a solid you built in Cadre it
+carries the true curved surface, so a cylinder you modelled exports as a
+cylinder, not a ring of flat faces. A mesh you imported has no analytic surface
+to recover, so it exports faceted.
 
 ### What STEP does and does not claim
 
@@ -33,9 +34,13 @@ editing intent do not travel in the file — the resulting solid does.
 ## Import
 
 Import STL and OBJ files. On import, duplicate vertices are auto-welded and you
-get a report: triangle count, welded duplicates, open edges, and degenerate
-faces. The open-edge count tells you whether an imported mesh is watertight
-before you build on it.
+get a report: triangle count, welded duplicates, open and non-manifold edges,
+and degenerate faces. The count of open and non-manifold edges tells you
+whether an imported mesh is watertight before you build on it. An STL is read
+with its Z axis up, the 3D-printing convention, and an OBJ with its Y axis up.
+An STL you import and export again as STL or 3MF, without moving or repairing
+it, keeps its own coordinates. A file modelled with a different axis up arrives
+on its side; the Printability panel turns it a quarter turn at a time.
 
 ## Share a review
 
