@@ -16,6 +16,8 @@ Rust/WebAssembly kernel and measured from the model itself, not estimated on
 screen.
 
 > **Try it now — nothing to install:** [cadre3d.com](https://cadre3d.com/)
+>
+> **Starting from an STL:** [Edit STL files online](https://cadre3d.com/tools/edit-stl-online)
 
 ## What Cadre does
 
